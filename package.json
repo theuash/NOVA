@@ -1,0 +1,16 @@
+{
+  "name": "nova",
+  "version": "0.1.0",
+  "description": "NOVA — the Meeting-to-Action Machine",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "reset": "node -e \"require('fs').rmSync('data/db.json',{force:true});console.log('demo data cleared')\""
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "nodemailer": "^6.9.15",
+    "ws": "^8.18.0"
+  }
+}
