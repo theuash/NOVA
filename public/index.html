@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NOVA — Meeting to Action</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot" id="statusDot"></span>
+    <h1>NOVA</h1>
+    <span class="brand-sub" id="engineTag">starting…</span>
+  </div>
+  <div class="top-actions">
+    <span class="mic-chip" id="micChip">mic off</span>
+    <button class="btn" id="endMeetingBtn">End meeting &amp; report</button>
+  </div>
+</header>
+
+<main class="grid">
+  <!-- Room view -->
+  <section class="panel room-panel">
+    <div class="panel-head"><h2>Room</h2><span class="hint" id="roomHint"></span></div>
+    <div class="video-wrap">
+      <video id="video" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+      <div class="video-start" id="videoStart">
+        <button class="btn primary" id="startBtn">Start meeting</button>
+        <p class="hint">Camera + microphone will be requested</p>
+      </div>
+    </div>
+    <p class="hint" id="faceHint">Click a face, then “Bind face” next to a person to enroll them.</p>
+  </section>
+
+  <!-- Attendees -->
+  <section class="panel people-panel">
+    <div class="panel-head"><h2>Attendees</h2><span class="hint" id="selHint"></span></div>
+    <form id="addPersonForm" class="add-person">
+      <input type="text" id="inpName" placeholder="Name" required />
+      <input type="text" id="inpRole" placeholder="Role" />
+      <input type="email" id="inpEmail" placeholder="email@company.com" />
+      <button class="btn" type="submit">Add</button>
+    </form>
+    <ul id="peopleList" class="people-list"></ul>
+  </section>
+
+  <!-- Transcript -->
+  <section class="panel transcript-panel">
+    <div class="panel-head"><h2>Live transcript</h2><span class="hint">decisions and commands highlight as they’re heard</span></div>
+    <div id="transcript" class="transcript"><p class="hint">Nothing said yet.</p></div>
+    <form id="typeForm" class="type-form">
+      <input type="text" id="typeInput" placeholder='Type a line or a command — e.g. "Nova, send the summary to everyone in the room"' autocomplete="off" />
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Board -->
+  <section class="panel board-panel">
+    <div class="panel-head"><h2>Task board</h2><span class="hint" id="taskCount"></span></div>
+    <ul id="taskList" class="task-list"><li class="hint">Tasks appear here automatically.</li></ul>
+  </section>
+
+  <!-- Activity -->
+  <section class="panel activity-panel">
+    <div class="panel-head"><h2>Nova activity</h2></div>
+    <ul id="activityList" class="activity-list"><li class="hint">Waiting to start…</li></ul>
+  </section>
+</main>
+
+<!-- Email preview -->
+<div class="scrim hidden" id="previewScrim">
+  <div class="sheet" id="previewSheet" role="dialog" aria-label="Email preview">
+    <h3>Send this email?</h3>
+    <p class="sheet-sub" id="previewCmd"></p>
+    <pre class="mail-body" id="previewBody"></pre>
+    <div class="recip-head">Recipients</div>
+    <ul id="recipList" class="recip-list"></ul>
+    <div class="sheet-actions">
+      <button class="btn danger" id="cancelSendBtn">Cancel</button>
+      <button class="btn primary" id="sendNowBtn">Send now</button>
+      <span class="countdown" id="countdown">8</span>
+    </div>
+  </div>
+</div>
+
+<!-- Report -->
+<div class="scrim hidden" id="reportScrim">
+  <div class="sheet wide" role="dialog" aria-label="Meeting report">
+    <h3>Meeting report</h3>
+    <div class="report-cols">
+      <div><div class="recip-head ok">Do</div><ul id="doList" class="recip-list"></ul></div>
+      <div><div class="recip-head bad">Don’t</div><ul id="dontList" class="recip-list"></ul></div>
+    </div>
+    <pre class="mail-body" id="reportSummary"></pre>
+    <div class="sheet-actions"><button class="btn primary" id="closeReportBtn">Close</button></div>
+  </div>
+</div>
+
+<script src="/face-api.min.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
